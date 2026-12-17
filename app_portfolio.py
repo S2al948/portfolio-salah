@@ -369,6 +369,20 @@ def photo_en_base64():
         return None
 
 
+LOGO_EFREI = PHOTO.parent / "logo_efrei.svg"
+
+
+@st.cache_data
+def logo_efrei(hauteur=40, marge="0"):
+    """Logo Efrei Paris (SVG officiel) intégré à la page. Chaîne vide si le fichier est absent."""
+    try:
+        donnees = base64.b64encode(LOGO_EFREI.read_bytes()).decode()
+    except OSError:
+        return ""
+    return (f'<img src="data:image/svg+xml;base64,{donnees}" alt="Efrei Paris" '
+            f'style="height:{hauteur}px; width:auto; display:block; margin:{marge};">')
+
+
 PROJETS = [
     {
         "titre": "Livraison et satisfaction client",
@@ -566,6 +580,7 @@ def page_accueil():
               <li>7 projets sur données réelles</li>
               <li>Rythme : 2 semaines en entreprise, 1 semaine à l'école</li>
             </ul>
+            {logo_efrei(42, "0 0 1.6rem")}
             <div class="sf-liens">
               <a class="sf-lien-plein" href="{LINKEDIN}" target="_blank" rel="noopener">Profil LinkedIn</a>
               {bouton_mail}
@@ -882,6 +897,7 @@ def page_formation():
         "Dans presque tous les modules, le travail se termine par un projet noté présenté à l'oral "
         "devant la classe : c'est là que j'ai appris à structurer un message et à le rendre clair.",
     )
+    afficher_html(logo_efrei(46, "0 0 1.4rem"))
     afficher_html(html_frise(table))
     st.caption(f"{len(table)} modules suivis ou planifiés, {nb_outils} outils rencontrés. Le semestre 6 est à venir.")
 
@@ -3309,7 +3325,7 @@ def page_cv():
 
     titre_section("Formation")
     blocs = "".join(
-        f'<div class="sf-bloc"><h3>{echapper(diplome)}</h3><p class="sf-poste">{echapper(ecole)} · {echapper(dates)}</p><p>{echapper(texte)}</p></div>'
+        f'<div class="sf-bloc">{logo_efrei(34, "0 0 .9rem") if ecole == "Efrei Paris" else ""}<h3>{echapper(diplome)}</h3><p class="sf-poste">{echapper(ecole)} · {echapper(dates)}</p><p>{echapper(texte)}</p></div>'
         for dates, diplome, ecole, texte in CV_FORMATION
     )
     afficher_html(f'<div class="sf-grille">{blocs}</div>')
