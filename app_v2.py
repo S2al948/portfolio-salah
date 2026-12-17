@@ -499,6 +499,14 @@ def pied_de_page():
 # =========================================================
 EXPERIENCES = [
     {
+        "org": "Collector Square",
+        "poste": "Data Analyst en alternance (apprentissage) · à partir de 01/2027",
+        "texte": "Rattaché au Responsable Marketing Digital de Collector Square (luxe de seconde main). Missions : dashboards de performance, "
+        "refonte du LuxPrice Index (LPI : méthodologie, calcul et suivi des prix), outils de visualisation des évolutions de prix, "
+        "automatisation et fiabilisation des traitements de données (SQL, Looker Studio), analyses d'aide à la décision pour les équipes business.",
+        "resultat": "",
+    },
+    {
         "org": "BlaBlaCar Bus",
         "poste": "Station Manager / Coordinateur des opérations · 12/2025 – 09/2026",
         "texte": "Pilotage des opérations quotidiennes de la station (départs, arrivées, accueil des voyageurs), suivi des incidents "
@@ -576,12 +584,11 @@ def page_accueil():
             <p class="sf-role">Étudiant en data et marketing digital</p>
             <p class="sf-lead">Je transforme des données en décisions : comprendre ce qui se passe dans une campagne,
             un parcours client ou un tableau de bord, puis le rendre lisible pour ceux qui doivent agir.</p>
-            <p class="sf-statut">Recherche une alternance en data analyse, BI ou marketing data</p>
+            <p class="sf-statut">Data Analyst en alternance chez Collector Square à partir de janvier 2027</p>
             <ul class="sf-faits">
               <li>Efrei Paris, Bachelor 3e année</li>
               <li>2 stages data</li>
               <li>7 projets sur données réelles</li>
-              <li>Rythme : 2 semaines en entreprise, 1 semaine à l'école</li>
             </ul>
             {logo_efrei(42, "0 0 1.6rem")}
             <div class="sf-liens">
@@ -735,7 +742,7 @@ FORMATION = {
             "Année de spécialisation en data marketing, d'octobre 2026 à juin 2027 : data analyse, Business Intelligence, "
             "analytics et performance marketing, LLMs et IA appliqués au marketing, UX et tests utilisateurs, "
             "Python pour la data marketing, bases de données, trois projets fil rouge et un mémoire. "
-            "Je cherche une alternance (2 semaines en entreprise, 1 semaine à l'école). "
+            "En alternance comme Data Analyst chez Collector Square à partir de janvier 2027 (2 semaines en entreprise, 1 semaine à l'école). "
             "Projet UX en cours : analyse du site monbijoufrancais.fr (observation d'utilisateurs, personas)."
         ),
         "semestres": {
@@ -3278,8 +3285,8 @@ def projet_powerbi_banque():
 # 13. PAGE « CV » ET BASE DE CONNAISSANCES DU SITE
 # =========================================================
 CV_PROFIL = (
-    "Étudiant en Bachelor Ingénierie Data, Marketing & IA à Efrei Paris (promotion 2027), je cherche une alternance de 12 à 24 mois "
-    "en data analyse, BI ou marketing data, disponible immédiatement. Je transforme des données en décisions : les nettoyer, les modéliser, les analyser, puis présenter "
+    "Étudiant en Bachelor Ingénierie Data, Marketing & IA à Efrei Paris (promotion 2027), je deviens Data Analyst en alternance chez Collector Square "
+    "à partir de janvier 2027. Je transforme des données en décisions : les nettoyer, les modéliser, les analyser, puis présenter "
     "des résultats clairs à ceux qui doivent agir."
 )
 
@@ -3315,7 +3322,7 @@ def page_cv():
         f"""
         <div class="sf-bloc">
           <h3>Coordonnées</h3>
-          <p>Paris · Alternance recherchée en data analyse, BI ou marketing data · rythme de 2 semaines en entreprise et 1 semaine à l'école.</p>
+          <p>Paris · Data analyse, BI et marketing data · Data Analyst en alternance chez Collector Square à partir de janvier 2027.</p>
           <div class="sf-liens" style="margin-top:.8rem">{liens}</div>
         </div>
         """
@@ -3431,7 +3438,7 @@ def base_connaissances():
     ajouter(
         "Profil de Salah Fetaissa",
         f"{CV_PROFIL} Étudiant à Efrei Paris (Bachelor Ingénierie Data, Marketing & IA, 2024-2027), basé à Paris. "
-        "Recherche une alternance en data analyse, BI ou marketing data, au rythme de 2 semaines en entreprise et 1 semaine à l'école. "
+        "Il a trouvé son alternance : il devient Data Analyst en apprentissage chez Collector Square à partir de janvier 2027 (2 semaines en entreprise, 1 semaine à l'école). Il n'est plus en recherche. "
         f"Profil LinkedIn : {LINKEDIN}." + (f" Email : {EMAIL}." if EMAIL else "") + " Pour une prise de contact, le plus simple est LinkedIn.",
     )
     for cle, contenu in FORMATION.items():
@@ -3711,7 +3718,7 @@ def rechercher(question, base, k=6):
 def construire_prompt_systeme(passages):
     contexte = "\n\n".join(f"[{i}] {p['titre']}\n{p['texte'][:1800]}" for i, p in enumerate(passages, start=1)) or "(aucun extrait trouvé pour cette question)"
     return f"""1. TASK | Tâche
-Tu es l'assistant du portfolio de Salah Fetaissa, étudiant en data et marketing digital à la recherche d'une alternance. Tu réponds aux questions des visiteurs (recruteurs, enseignants) sur son profil, son CV, ses compétences, ses expériences, ses projets, son dashboard, ses analyses et ses recommandations marketing.
+Tu es l'assistant du portfolio de Salah Fetaissa, étudiant en data et marketing digital, Data Analyst en alternance chez Collector Square à partir de janvier 2027. Tu réponds aux questions des visiteurs (recruteurs, enseignants) sur son profil, son CV, ses compétences, ses expériences, ses projets, son dashboard, ses analyses et ses recommandations marketing.
 
 2. CONTEXT FILES | Fichiers et contexte
 Ta seule source est le bloc <contexte> ci-dessous : des extraits du site (CV, formation, projets Python, projets Power BI, analyses, stratégies). Il est sélectionné pour la dernière question du visiteur.
@@ -4009,7 +4016,7 @@ CAS = {
 QUESTIONS_ACCUEIL = [
     "Quel est son meilleur projet ?",
     "Quelles sont ses compétences en Python et Power BI ?",
-    "Est-il disponible pour une alternance, et à quel rythme ?",
+    "Quels résultats a-t-il obtenus en stage ?",
 ]
 
 
@@ -4111,7 +4118,7 @@ def page_accueil_v2():
         with gauche:
             afficher_html(
                 f"""
-                <p class="sf-sur">Alternance data / BI de 12 à 24 mois · disponible immédiatement · 2 semaines en entreprise, 1 à l'école</p>
+                <p class="sf-sur">Data Analyst en alternance chez Collector Square dès janvier 2027</p>
                 <h1 class="sf-nom">Salah Fetaissa</h1>
                 <p class="sf-accroche">Je transforme des données marketing en décisions.</p>
                 <p class="sf-lead">Étudiant en 3<sup>e</sup> année de Bachelor Data, Marketing &amp; IA. J'analyse des clients,
@@ -4295,9 +4302,9 @@ def base_connaissances():
                  "sur une vraie campagne. Le site le présente comme une étude de cas complète : indicateurs, analyse, recommandations.",
     })
     base.append({
-        "titre": "Disponibilité de Salah pour une alternance (rythme)",
-        "texte": "Salah cherche une alternance de 12 à 24 mois en data analyse, Business Intelligence ou marketing data, disponible immédiatement, "
-                 "au rythme de 2 semaines en entreprise et 1 semaine à l'école (Efrei Paris). Il est basé à Paris. "
+        "titre": "Disponibilité de Salah : alternance trouvée",
+        "texte": "Salah a trouvé son alternance : il devient Data Analyst en apprentissage chez Collector Square à partir de janvier 2027, "
+                 "au rythme de 2 semaines en entreprise et 1 semaine à l'école (Efrei Paris). Il n'est donc plus en recherche d'alternance. Il est basé à Paris. "
                  f"Le plus simple pour le contacter est LinkedIn : {LINKEDIN}." + (f" Email : {EMAIL}." if EMAIL else ""),
     })
     return base

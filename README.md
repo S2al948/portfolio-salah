@@ -1,7 +1,7 @@
 # Portfolio Data & Marketing · Salah Fetaissa
 
 **Étudiant en 3ᵉ année de Bachelor Ingénierie Data, Marketing & IA à Efrei Paris.**
-Je cherche une alternance de 12 à 24 mois en data analyse, BI ou marketing data (2 semaines en entreprise, 1 semaine à l'école), disponible immédiatement.
+Data Analyst en alternance chez Collector Square à partir de janvier 2027 (2 semaines en entreprise, 1 semaine à l'école).
 
 **Voir le site : [salah-fetaissa.streamlit.app](https://salah-fetaissa.streamlit.app/)**
 · [LinkedIn](https://www.linkedin.com/in/salah-fetaissa-3b505b292/) · salah.pro94@gmail.com
